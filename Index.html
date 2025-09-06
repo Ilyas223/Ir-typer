@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tes Kecepatan Koding & Belajar Koding </title>
+<style>
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Variabel CSS untuk Tema Gelap Saja */
+  :root {
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --secondary: #60a5fa;
+    --accent: #22c55e;
+    --error: #ef4444;
+    --bg-main: #111827;
+    --bg-gradient-end: #0f172a;
+    --card-bg: rgba(31, 41, 55, 0.8);
+    --text-light: #f3f4f6;
+    --text-muted: #9ca3af;
+    --border-color: #4b5563;
+    --input-bg: #1f2937;
+    --header-bg-start: #1f2937;
+    --header-bg-end: #1e3a8a;
+    --code-bg: #0f172a;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --shadow-primary: rgba(59, 130, 246, 0.3);
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-main), var(--bg-gradient-end));
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+  }
+  
+  header {
+    background: linear-gradient(to right, var(--header-bg-start), var(--header-bg-end));
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--primary);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    position: relative;
+    z-index: 10;
+  }
+  
+  header h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.8rem;
+    background: linear-gradient(to right, #ffffff, #bbdefb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .subtitle { font-size: 1rem; color: #bbdefb; margin-top: 4px; font-weight: 500; }
+  
+  nav { display: flex; gap: 12px; align-items: center; position: relative; z-index: 2; }
+  
+  nav button {
+    background: transparent; border: none; color: var(--text-muted); font-weight: 600;
+    font-size: 1rem; cursor: pointer; padding: 10px 20px; border-radius: 30px;
+    transition: all 0.3s ease; z-index: 2;
+  }
+  
+  nav button.active, nav button:hover {
+    background: linear-gradient(to right, var(--primary), var(--primary-dark));
+    color: white; box-shadow: 0 4px 8px var(--shadow-primary); transform: translateY(-2px);
+  }
+  
+  main { flex: 1; padding: 30px 20px; max-width: 1000px; margin: 0 auto; width: 100%; }
+  
+  section {
+    background: var(--card-bg); border-radius: 16px; padding: 25px; margin-bottom: 25px;
+    box-shadow: 0 8px 16px var(--shadow-color); backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+  }
+  
+  .section-title {
+    font-size: 1.6rem; margin-bottom: 20px; color: var(--secondary); text-align: center;
+    border-bottom: 2px solid var(--primary); padding-bottom: 12px;
+  }
+  
+  label { font-weight: 600; color: var(--secondary); display: block; margin-bottom: 8px; }
+  
+  select, textarea, input[type=text], button {
+    font-family: 'Fira Code', monospace; font-size: 1rem; border-radius: 10px;
+    border: 1.5px solid var(--border-color); background: var(--input-bg); color: var(--text-light);
+    padding: 12px 15px; margin-bottom: 20px; width: 100%; transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+    outline: none; border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--shadow-primary);
+  }
+  
+  button {
+    background: linear-gradient(to right, var(--primary), var(--primary-dark)); border: none; color: white;
+    font-weight: 700; cursor: pointer; transition: all 0.3s ease; width: auto; padding: 12px 30px;
+    font-size: 1.1rem; display: block; margin: 20px auto 0; border-radius: 30px; box-shadow: 0 4px 8px var(--shadow-primary);
+  }
+  
+  button:hover:not(:disabled) { transform: translateY(-2px); }
+  button:disabled { background: gray; cursor: not-allowed; transform: none; box-shadow: none; }
+  
+  .hidden { display: none !important; }
+  
+  #questionCode, #codingChallengeText {
+    background: var(--code-bg); padding: 20px; border-radius: 12px; white-space: pre-wrap;
+    font-family: 'Fira Code', monospace; margin: 15px 0; border: 1px solid var(--border-color);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2); color: var(--text-light); overflow-x: auto;
+    font-size: 1.1rem; line-height: 1.6; user-select: none;
+  }
+  
+  #feedback {
+    font-weight: 700; margin-top: 15px; min-height: 24px; text-align: center; font-size: 1.1rem;
+    padding: 10px; border-radius: 8px;
+  }
+  
+  #feedback.correct { background: rgba(34, 197, 94, 0.15); color: var(--accent); }
+  #feedback.wrong { background: rgba(239, 68, 68, 0.15); color: var(--error); }
+
+  .mentor-section {
+    display: flex; align-items: center; gap: 15px; background: var(--input-bg);
+    border-radius: 12px; padding: 15px; margin-bottom: 20px;
+    border-left: 4px solid var(--primary);
+  }
+  .mentor-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(to right, var(--primary), var(--primary-dark)); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; flex-shrink: 0; box-shadow: 0 4px 8px var(--shadow-primary); }
+  .mentor-name::after { content: "Pembimbing"; font-size: 0.8rem; background: rgba(59, 130, 246, 0.2); padding: 3px 8px; border-radius: 20px; font-weight: 500; color: var(--secondary); margin-left: 8px; }
+
+  .progress-section, #typingStats { display: flex; gap: 15px; padding: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+  .progress-box, .stat-box { flex: 1; min-width: 150px; background: var(--input-bg); border-radius: 10px; padding: 15px; text-align: center; }
+  .progress-title, .stat-title { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; }
+  .progress-value, .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--secondary); }
+  
+  .timer-display { font-size: 2.5rem; font-weight: 700; text-align: center; margin: 10px 0 20px; color: var(--secondary); text-shadow: 0 0 10px var(--shadow-primary); }
+  #level-indicator { text-align: center; font-size: 1.2rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600; }
+  
+  #resultsScreen { text-align: center; }
+  #resultsScreen h3 { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-bottom: 30px; }
+  .result-item { background: var(--input-bg); padding: 20px; border-radius: 12px; }
+  .result-item .label { font-size: 1rem; color: var(--text-muted); margin-bottom: 8px; }
+  .result-item .value { font-size: 2.2rem; font-weight: 700; color: var(--secondary); }
+
+  footer {
+    text-align: center; padding: 20px; background: var(--input-bg);
+    margin-top: auto; font-size: 0.9rem; color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+  }
+  
+  @media (max-width: 768px) {
+    header { flex-direction: column; text-align: center; gap: 15px; }
+    nav { width: 100%; justify-content: center; }
+    .progress-section, #typingStats, .mentor-section { flex-direction: column; }
+    .mentor-section { text-align: center; }
+  }
+  
+  @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+  .float { animation: float 3s ease-in-out infinite; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Belajar & Tes Kecepatan Koding</h1>
+    <div class="subtitle">Tingkatkan kemampuan pemrograman dan mengetik kode Anda</div>
+  </div>
+  <nav>
+    <button id="btnLearn" class="active">Belajar Coding</button>
+    <button id="btnTyping">Tes Kecepatan Koding</button>
+  </nav>
+</header>
+
+<main>
+  <section id="learnSection">
+    <h2 class="section-title">Belajar Coding</h2>
+    <div class="mentor-section">
+      <div class="mentor-avatar float">😀</div>
+      <div>
+        <div class="mentor-name">Ilyas</div>
+        <div id="mentorText">Selamat datang! Pilih bahasa pemrograman dan level untuk memulai belajar bersama saya.</div>
+      </div>
+    </div>
+    <label for="languageSelectLearn">Pilih Bahasa Pemrograman:</label>
+    <select id="languageSelectLearn"></select>
+    <div id="levelDiv" class="hidden">
+      <label for="levelSelect">Pilih Level:</label>
+      <select id="levelSelect"></select>
+    </div>
+    <div id="questionDiv" class="hidden">
+      <div id="questionDescription" style="margin-bottom:15px; padding:10px; border-radius:8px; background: var(--input-bg);"></div>
+      <pre id="questionCode" aria-label="Kode Soal"></pre>
+      <label for="answerInput">Tulis ulang kode di atas:</label>
+      <textarea id="answerInput" rows="6" spellcheck="false" autocomplete="off"></textarea>
+      <button id="btnCheck">Cek Jawaban</button>
+      <div id="feedback" role="alert" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="typingSection" class="hidden">
+    <div id="codingTestSetup">
+      <h2 class="section-title">Tes Kecepatan Koding (1 Menit)</h2>
+      <div class="mentor-section">
+        <div class="mentor-avatar float">⚡️</div>
+        <div>
+          <div class="mentor-name">Ilyas</div>
+          <div>Siap untuk tantangan? Pilih bahasa, tekan mulai, dan ketik kode secepat dan setepat mungkin!</div>
+        </div>
+      </div>
+      <label for="languageSelectTyping">Pilih Bahasa Pemrograman:</label>
+      <select id="languageSelectTyping"></select>
+      <button id="startCodingTestBtn">Mulai Tes</button>
+    </div>
+    <div id="codingTestActive" class="hidden">
+      <div class="timer-display" id="timer">01:00</div>
+      <div id="level-indicator">Level 1/5</div>
+      <div id="codingChallengeText" aria-live="polite"></div>
+      <textarea id="typingInput" rows="8" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ketik kode di sini..."></textarea>
+    </div>
+    <div id="resultsScreen" class="hidden">
+        <h3>Waktu Habis!</h3>
+        <div class="results-grid">
+            <div class="result-item"><div class="label">Skor Akhir (KPM)</div><div class="value" id="finalSpeed">0</div></div>
+            <div class="result-item"><div class="label">Akurasi</div><div class="value" id="finalAccuracy">0%</div></div>
+            <div class="result-item"><div class="label">Level Selesai</div><div class="value" id="finalLevels">0</div></div>
+            <div class="result-item"><div class="label">Total Kesalahan</div><div class="value" id="finalErrors">0</div></div>
+        </div>
+        <button id="tryAgainBtn">Coba Lagi</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>v.1.1 2025 Developer Abdurrohman Ilyas</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const questions = {
+        html: [
+            { desc: "Membuat paragraf.", code: "<p>Halo Dunia!</p>", mentor: "Dasar dari semua teks di web. Tag `<p>` untuk paragraf." },
+            { desc: "Membuat judul utama.", code: "<h1>Judul Halaman</h1>", mentor: "Setiap halaman butuh judul. `<h1>` adalah yang terpenting." },
+            { desc: "Membuat tautan/link.", code: '<a href="https://google.com">Kunjungi Google</a>', mentor: "Hubungkan halaman dengan tag `<a>`." },
+            { desc: "Membuat daftar.", code: "<ul>\n  <li>Satu</li>\n  <li>Dua</li>\n</ul>", mentor: "Gunakan `<ul>` dan `<li>` untuk daftar tak berurutan." },
+            { desc: "Menampilkan gambar.", code: '<img src="gambar.jpg" alt="Contoh">', mentor: "Visual itu penting. Gunakan `<img>` untuk gambar." }
+        ],
+        css: [
+            { desc: "Mengubah warna teks paragraf.", code: "p {\n  color: blue;\n}", mentor: "Mari warnai web! `color` untuk mengubah warna teks." },
+            { desc: "Mengubah ukuran font.", code: "body {\n  font-size: 16px;\n}", mentor: "Ukuran teks penting untuk keterbacaan." },
+            { desc: "Memberi warna latar.", code: ".container {\n  background-color: #f0f0f0;\n}", mentor: "`background-color` untuk memberi warna pada elemen." },
+            { desc: "Membuat batas/border.", code: "div {\n  border: 1px solid black;\n}", mentor: "Beri bingkai pada elemen dengan `border`." },
+            { desc: "Membuat sudut melengkung.", code: ".card {\n  border-radius: 8px;\n}", mentor: "Lengkungkan sudut agar desain lebih modern." }
+        ],
+        javascript: [
+            { desc: "Menampilkan pesan di konsol.", code: "console.log('Halo JavaScript!');", mentor: "`console.log` adalah teman terbaik developer." },
+            { desc: "Membuat variabel.", code: "let umur = 25;", mentor: "Simpan data dalam variabel dengan `let`." },
+            { desc: "Membuat konstanta.", code: "const PI = 3.14;", mentor: "Untuk nilai yang tidak berubah, gunakan `const`." },
+            { desc: "Membuat fungsi.", code: "function sapa() {\n  console.log('Halo!');\n}", mentor: "Kelompokkan kode dengan `function` agar bisa dipakai lagi." },
+            { desc: "Struktur kondisi if-else.", code: "if (nilai > 75) {\n  console.log('Lulus');\n} else {\n  console.log('Gagal');\n}", mentor: "Buat programmu bisa mengambil keputusan." }
+        ],
+        python: [
+            { desc: "Mencetak teks.", code: "print('Halo Python!')", mentor: "Perintah `print()` adalah awal dari segalanya di Python." },
+            { desc: "Membuat variabel.", code: "nama = 'Budi'", mentor: "Python sangat mudah, buat variabel tanpa deklarasi tipe data." },
+            { desc: "Membuat list.", code: "angka = [1, 2, 3, 4, 5]", mentor: "List di Python seperti array di bahasa lain." },
+            { desc: "Looping dengan for.", code: "for i in range(5):\n  print(i)", mentor: "Ulangi perintah dengan mudah menggunakan `for` loop." },
+            { desc: "Membuat fungsi.", code: "def sapa(nama):\n  return f'Halo, {nama}'", mentor: "Gunakan `def` untuk membuat fungsi di Python." }
+        ],
+        java: [
+            { desc: "Mencetak teks.", code: 'System.out.println("Halo Java!");', mentor: "Ini adalah cara standar untuk mencetak di Java." },
+            { desc: "Membuat variabel string.", code: 'String nama = "Andi";', mentor: "Java adalah 'statically typed', jadi tipe data harus dideklarasikan." },
+            { desc: "Membuat variabel integer.", code: 'int umur = 30;', mentor: "Gunakan `int` untuk bilangan bulat." },
+            { desc: "Membuat method sederhana.", code: 'public void sapa() {\n  System.out.println("Halo!");\n}', mentor: "Di Java, fungsi disebut 'method' dan berada di dalam kelas." },
+            { desc: "Kondisi If.", code: 'if (x > 10) {\n  System.out.println("Besar");\n}', mentor: "Struktur kondisional if di Java mirip dengan C++ atau JavaScript." }
+        ],
+        php: [
+            { desc: "Mencetak teks.", code: "echo 'Halo PHP!';", mentor: "Gunakan `echo` atau `print` untuk menampilkan output di PHP." },
+            { desc: "Membuat variabel.", code: "$nama = 'Citra';", mentor: "Semua variabel di PHP dimulai dengan tanda dolar `$`." },
+            { desc: "Menggabungkan string.", code: '$salam = "Halo, " . $nama;', mentor: "Gunakan titik `.` untuk menggabungkan string." },
+            { desc: "Membuat fungsi.", code: "function sapa($nama) {\n  echo 'Halo ' . $nama;\n}", mentor: "Fungsi di PHP sangat berguna untuk reusabilitas." },
+            { desc: "Membuat array.", code: "$buah = array('Apel', 'Jeruk');", mentor: "Array di PHP bisa dibuat dengan `array()` atau `[]`." }
+        ],
+        ruby: [
+            { desc: "Mencetak teks.", code: "puts 'Halo Ruby!'", mentor: "`puts` (put string) adalah cara umum untuk mencetak di Ruby." },
+            { desc: "Membuat variabel.", code: "nama = 'Dian'", mentor: "Ruby sangat dinamis, tidak perlu deklarasi tipe data." },
+            { desc: "Interpolasi string.", code: 'puts "Halo, #{nama}"', mentor: "Gunakan `#{}` untuk memasukkan variabel ke dalam string." },
+            { desc: "Membuat method.", code: "def sapa\n  puts 'Halo!'\nend", mentor: "Method di Ruby didefinisikan dengan `def` dan diakhiri `end`." },
+            { desc: "Kondisi If.", code: "if nilai > 5\n  puts 'Lulus'\nend", mentor: "Struktur `if` di Ruby juga diakhiri dengan `end`." }
+        ],
+        swift: [
+            { desc: "Mencetak teks.", code: 'print("Halo Swift!")', mentor: "Swift, bahasa modern dari Apple, menggunakan `print`." },
+            { desc: "Membuat variabel.", code: 'var nama = "Eka"', mentor: "Gunakan `var` untuk variabel yang bisa diubah nilainya." },
+            { desc: "Membuat konstanta.", code: 'let kota = "Jakarta"', mentor: "Gunakan `let` untuk nilai yang tidak akan berubah." },
+            { desc: "Membuat fungsi.", code: 'func sapa() {\n  print("Halo!")\n}', mentor: "Fungsi di Swift dideklarasikan dengan kata kunci `func`." },
+            { desc: "Interpolasi string.", code: 'print("Nama saya \\(nama)")', mentor: "Gunakan `\\()` untuk interpolasi string di Swift." }
+        ],
+        go: [
+            { desc: "Mencetak teks.", code: 'package main\n\nimport "fmt"\n\nfunc main() {\n  fmt.Println("Halo Go!")\n}', mentor: "Go membutuhkan struktur paket dan fungsi `main`." },
+            { desc: "Membuat variabel.", code: 'var nama string = "Fajar"', mentor: "Deklarasi variabel standar di Go." },
+            { desc: "Deklarasi singkat.", code: 'umur := 30', mentor: "Gunakan `:=` untuk deklarasi singkat di dalam fungsi." },
+            { desc: "Membuat fungsi.", code: 'func sapa(nama string) {\n  fmt.Println("Halo, " + nama)\n}', mentor: "Tipe data parameter harus ditulis saat membuat fungsi." },
+            { desc: "Looping dengan for.", code: 'for i := 0; i < 5; i++ {\n  fmt.Println(i)\n}', mentor: "Go hanya memiliki satu jenis loop, yaitu `for`." }
+        ],
+        rust: [
+            { desc: "Mencetak teks.", code: 'fn main() {\n  println!("Halo Rust!");\n}', mentor: "Rust menggunakan makro `println!` untuk mencetak." },
+            { desc: "Membuat variabel.", code: 'let nama = "Gita";', mentor: "Variabel di Rust secara default tidak dapat diubah (immutable)." },
+            { desc: "Variabel yang bisa diubah.", code: 'let mut umur = 25;', mentor: "Tambahkan `mut` agar variabel bisa diubah nilainya." },
+            { desc: "Membuat fungsi.", code: 'fn sapa() {\n  println!("Halo!");\n}', mentor: "Fungsi dideklarasikan dengan kata kunci `fn`." },
+            { desc: "Kondisi If.", code: 'if umur > 18 {\n  println!("Dewasa");\n}', mentor: "Kondisi `if` di Rust tidak memerlukan tanda kurung." }
+        ]
+    };
+
+    // --- PENGATURAN UMUM & NAVIGASI ---
+    const btnLearn = document.getElementById('btnLearn');
+    const btnTyping = document.getElementById('btnTyping');
+    const learnSection = document.getElementById('learnSection');
+    const typingSection = document.getElementById('typingSection');
+    
+    function switchTab(tab) {
+        if (tab === 'learn') {
+            btnLearn.classList.add('active'); btnTyping.classList.remove('active');
+            learnSection.classList.remove('hidden'); typingSection.classList.add('hidden');
+        } else {
+            btnLearn.classList.remove('active'); btnTyping.classList.add('active');
+            learnSection.classList.add('hidden'); typingSection.classList.remove('hidden');
+        }
+    }
+    
+    // --- LOGIKA BAGIAN BELAJAR CODING ---
+    const langSelectLearn = document.getElementById('languageSelectLearn');
+    const levelSelect = document.getElementById('levelSelect');
+    const levelDiv = document.getElementById('levelDiv');
+    const questionDiv = document.getElementById('questionDiv');
+    const questionDesc = document.getElementById('questionDescription');
+    const questionCode = document.getElementById('questionCode');
+    const answerInput = document.getElementById('answerInput');
+    const btnCheck = document.getElementById('btnCheck');
+    const feedback = document.getElementById('feedback');
+    const mentorText = document.getElementById('mentorText');
+
+    function initLearnSection() {
+        langSelectLearn.innerHTML = '<option valu
